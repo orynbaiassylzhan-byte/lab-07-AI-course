@@ -70,8 +70,7 @@ outputs above, so it can be written without seeing the others. Failure behaviour
   value and the run is still scored; the result is reported, not hidden.
 * P3 with too few episodes may pick the wrong level: the number of days used is reported so
   that its quality can be judged against its cost.
-* If a score is missing or not finite for any route, P2 raises an error and that route is
-  not entered in the comparison.
+* - P2 needs gamma < 1 for the endless shop: with gamma >= 1 it raises an error instead of returning a number.
 
 ## 3. Constraints, assumptions and the reason for the split
 
@@ -117,6 +116,5 @@ with unclear boundaries. Third, evaluation would be split from the routes' resou
 **Single assumption that would hurt most.** That the demand distribution used by the table
 (and by the scoring rule) is the true demand of the shop and stays the same. If real demand
 differed or drifted, value iteration and the exact score would both be computed on a wrong
-model and could look better than they are, while Q-learning, which learns from the real
-days, would not be misled in the same way. The whole ranking of the routes could then
-change.
+model and could look better than they are, while In this lab the simulator and the table use 
+the same demand, so this risk is not visible in my numbers; it concerns a real shop.
