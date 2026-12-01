@@ -115,7 +115,7 @@ not compared on different random draws, which would add noise to the comparison.
 * *No delivery fee and a manager who wants one number to apply by hand:* the sweep is enough.
   At K = 0 it matched the optimum (regret 0.0), and at K = 50 it lost only 54.3 tenge.
 * *A fee of 100 or more:* the sweep should be dropped, because its family cannot express the
-  optimal rule (regret 352.1 at K = 100 and above).
+  optimal rule (regret 352.1 at K = 100 and larger at higher fees (983.3 at K = 200)).
 * *Demand that changes over time:* the table of value iteration would be wrong, and a
   learner that keeps learning would be preferred. I did not test this.
 
@@ -147,7 +147,7 @@ I used an AI assistant (Claude) in this assignment, and it helped me a lot.
   arguments and were in the wrong cell order, so the checks failed. I sent Claude the
   error messages and screenshots, and it corrected the code. I ran every cell myself, and
   both checks (`check_bellman_backup` and `check_q_learning`) now pass in my notebook.
-- **Choice of the fee.** - I looked at the table in Part 4a, and Claude suggested K = 200
+- **Choice of the fee** - I looked at the table in Part 4a, and Claude suggested K = 200
   and wrote the reasons. I checked these numbers against my notebook output. I agree with
   K = 200 because the regret is already large there (983.3 tenge), but the fee is not as
   extreme as K = 400.
@@ -161,6 +161,4 @@ I used an AI assistant (Claude) in this assignment, and it helped me a lot.
   (the conditions on the step size and on visiting every state and order). I took these
   explanations from Claude and did not verify them independently.
 
-Every number in this document is one my notebook printed. The only exception is the
-remark that 100,000 days is about 274 years, which I calculated myself
-(100,000 / 365).
+Every number in this document is one my notebook printed. The only exceptions are the remarks that 100,000 and 30,000 days are about 274 and 82 years of daily trading, which I calculated myself (100,000 / 365 and 30,000 / 365).
