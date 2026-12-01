@@ -105,14 +105,7 @@ not compared on different random draws, which would add noise to the comparison.
 
 ## 4. The choice, and what would reverse it
 
-**Recommendation: value iteration, for a shop manager who knows the demand distribution**
-(or can estimate it reliably from sales records), which means they hold the transition table.
-For that manager one day of experience is a real day of trading, and value iteration uses
-none: it reached the exact optimum in both shops (regret 0.0) with 25,476 and 24,882 backups.
-Against the sweep it wins by 983.3 tenge on the fee shop. Against Q-learning it wins by 86.2
-tenge on average (up to 373.9 in the worst seed at 100,000 days), and Q-learning needed
-100,000 days of experience to get there, many years of daily trading for a real shop (my own
-arithmetic, not a notebook number).
+**Recommendation: value iteration**, for a shop manager who knows the demand distribution (or can estimate it reliably from sales records), which means they hold the transition table. For that manager one day of experience is a real day of trading, and value iteration uses none: it reached the exact optimum in both shops (regret 0.0) with 25,476 and 24,882 backups. Against the sweep it wins by 983.3 tenge on the fee shop. Against Q-learning it wins by 86.2 tenge on average at 100,000 days (up to 373.9 in the worst seed), and by 46.2 tenge at 30,000 days. Those budgets are about 274 and 82 years of daily trading (100,000 / 365 and 30,000 / 365, my own arithmetic, not a notebook number).
 
 **What would reverse it:**
 
