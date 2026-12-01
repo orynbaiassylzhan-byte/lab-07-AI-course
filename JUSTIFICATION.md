@@ -147,12 +147,27 @@ arithmetic, not a notebook number).
 
 ## 6. AI-use declaration
 
-[Rewrite this in your own words and keep only what is true.] I used an AI assistant (Claude)
-for: (1) explaining the three routes and the structure of the assignment; (2) help writing and
-debugging `bellman_backup`, `epsilon_greedy` and `q_update` (the first versions had the wrong
-signatures and cell order, and were corrected after the checks failed); (3) drafting
-the text of `DECOMPOSITION.md` and this file, which I then checked against my notebook output
-and edited. Every number in this document is one my notebook printed, except the remark that
-100,000 days is many years of trading, which is my own arithmetic. I can explain the Bellman
-backup, the Q-learning update and why the order-up-to family cannot express the optimal rule at K = 200.
-[Keep only if true: DECOMPOSITION.md was committed after I had started running the notebook.]
+I used an AI assistant (Claude) in this assignment, and it helped me a lot.
+
+- **Code.** I did not know how to start, so Claude wrote the first versions of
+  `bellman_backup`, `epsilon_greedy` and `q_update`. The first versions had wrong
+  arguments and were in the wrong cell order, so the checks failed. I sent Claude the
+  error messages and screenshots, and it corrected the code. I ran every cell myself, and
+  both checks (`check_bellman_backup` and `check_q_learning`) now pass in my notebook.
+- **Choice of the fee.** - I looked at the table in Part 4a, and Claude suggested K = 200
+  and wrote the reasons. I checked these numbers against my notebook output. I agree with
+  K = 200 because the regret is already large there (983.3 tenge), but the fee is not as
+  extreme as K = 400.
+- **Documents.** Claude wrote the first drafts of `DECOMPOSITION.md` and
+  `JUSTIFICATION.md`, including the recommendation. I read them, compared every number with
+  my notebook.
+- **Explanations.** Claude explained the three routes and the ideas behind them: the Bellman
+  backup, why Q-learning is off-policy, and why the order-up-to rule cannot express the best
+  policy when the fee is 200. I understand the Q-learning update and why order-up-to cannot express the best policy at
+  K = 200. I am less sure about why the backup is a contraction and why Q-learning converges
+  (the conditions on the step size and on visiting every state and order). I took these
+  explanations from Claude and did not verify them independently.
+
+Every number in this document is one my notebook printed. The only exception is the
+remark that 100,000 days is about 274 years, which I calculated myself
+(100,000 / 365).
