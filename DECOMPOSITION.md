@@ -113,8 +113,4 @@ would contain three unrelated algorithms with different inputs, which is one big
 with unclear boundaries. Third, evaluation would be split from the routes' resource counts
 (days, backups), and those counts are needed for the equal-days comparison.
 
-**Single assumption that would hurt most.** That the demand distribution used by the table
-(and by the scoring rule) is the true demand of the shop and stays the same. If real demand
-differed or drifted, value iteration and the exact score would both be computed on a wrong
-model and could look better than they are, while In this lab the simulator and the table use 
-the same demand, so this risk is not visible in my numbers; it concerns a real shop.
+**Single assumption that would hurt most.** That the demand distribution used by the table (and by the scoring rule) is the true demand of the shop and stays the same. If real demand differed or drifted, value iteration and the exact score would both be computed on a wrong model and could look better than they are, while Q-learning, which learns from the real days, would not be misled in the same way. The whole ranking of the routes could then change. In this lab the simulator and the table use the same demand, so this risk is not visible in my numbers; it concerns a real shop.
